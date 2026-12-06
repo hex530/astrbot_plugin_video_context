@@ -1,0 +1,112 @@
+{
+  "enable": {
+    "description": "启用视频理解",
+    "type": "bool",
+    "hint": "收到视频或支持的视频链接时，自动转写音频并抽取关键帧，把结果作为临时上下文交给模型。",
+    "default": true
+  },
+  "auto_direct_video": {
+    "description": "处理直接发送的视频",
+    "type": "bool",
+    "default": true
+  },
+  "auto_link_video": {
+    "description": "处理视频链接",
+    "type": "bool",
+    "hint": "支持 B站、小红书等链接；下载可能受平台 Cookie/风控影响。",
+    "default": true
+  },
+  "link_domains": {
+    "description": "识别为视频链接的域名",
+    "type": "string",
+    "hint": "逗号分隔，默认 bilibili.com,b23.tv,xiaohongshu.com,xhslink.com",
+    "default": "bilibili.com,b23.tv,xiaohongshu.com,xhslink.com"
+  },
+  "max_videos": {
+    "description": "单条消息最多处理几个视频",
+    "type": "int",
+    "default": 1
+  },
+  "max_duration_sec": {
+    "description": "最多处理前多少秒",
+    "type": "int",
+    "hint": "超过这个时长只处理开头部分，避免长视频拖慢回复。",
+    "default": 120
+  },
+  "max_frames": {
+    "description": "抽取关键帧数量",
+    "type": "int",
+    "hint": "0 表示不抽帧，仅做音频转写。",
+    "default": 3
+  },
+  "frame_width": {
+    "description": "关键帧最大宽度",
+    "type": "int",
+    "default": 640
+  },
+  "vision_provider_id": {
+    "description": "关键帧视觉模型渠道 ID",
+    "type": "string",
+    "hint": "留空则只做音频转写；填写模型渠道 ID 后，抽取的关键帧会交给该模型描述画面。",
+    "default": ""
+  },
+  "vision_prompt": {
+    "description": "关键帧描述提示词",
+    "type": "text",
+    "default": "用一句中文描述这张视频截图里能看到的画面和正在发生的事，只描述画面，不要猜测听不到的内容。"
+  },
+  "process_timeout_sec": {
+    "description": "单次视频处理超时（秒）",
+    "type": "int",
+    "default": 120
+  },
+  "max_download_mb": {
+    "description": "链接视频最大下载体积（MB）",
+    "type": "int",
+    "default": 80
+  },
+  "cookies_file": {
+    "description": "yt-dlp cookies 文件路径",
+    "type": "string",
+    "hint": "小红书/部分平台需要登录 Cookie 时填写，例如 /AstrBot/data/video_cookies.txt。留空不传。",
+    "default": ""
+  },
+  "asr_api_base": {
+    "description": "ASR 接口地址",
+    "type": "string",
+    "hint": "留空自动读取 MiMo 插件配置：https://api.xiaomimimo.com/v1",
+    "default": ""
+  },
+  "asr_api_key": {
+    "description": "ASR API Key",
+    "type": "string",
+    "hint": "留空自动读取 MiMo 插件配置。",
+    "default": ""
+  },
+  "asr_model": {
+    "description": "ASR 模型",
+    "type": "string",
+    "hint": "留空自动读取 MiMo 插件配置，通常是 mimo-v2.5-asr。",
+    "default": ""
+  },
+  "asr_language": {
+    "description": "转写语言",
+    "type": "string",
+    "default": "zh"
+  },
+  "ffmpeg_path": {
+    "description": "ffmpeg 路径",
+    "type": "string",
+    "default": "/usr/bin/ffmpeg"
+  },
+  "ffprobe_path": {
+    "description": "ffprobe 路径",
+    "type": "string",
+    "default": "/usr/bin/ffprobe"
+  },
+  "ytdlp_path": {
+    "description": "yt-dlp 路径",
+    "type": "string",
+    "default": "/usr/local/bin/yt-dlp"
+  }
+}

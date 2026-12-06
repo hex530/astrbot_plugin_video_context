@@ -1,0 +1,9 @@
+name: astrbot_plugin_video_context
+display_name: 视频理解
+desc: 通用视频理解：读取视频附件或 B站/小红书链接，转写音频并抽取关键帧给模型看。
+short_desc: 让模型看懂视频内容。
+version: "1.0.0"
+author: 夕小柠
+repo: https://github.com/hex530/astrbot_plugin_video_context
+astrbot_version: ">=4.24.0,<5"
+contact: QQ 3678238280 / 插件群 720440381
